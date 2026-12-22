@@ -1,0 +1,1032 @@
+/*
+ * open-website-feedback overlay styles. Every colour, size and font is a
+ * --rc-* variable. The default look is Rike Design System
+ * (github.com/rikecatalani/rike-design): Outfit, black and white, square
+ * corners, a solid offset edge, magenta for pins and focus. Change it by
+ * overriding --rc-* variables on :root or .rc-root, or switch to the quiet
+ * `neutral` theme with data-rc-theme="neutral" (the `theme` prop, or
+ * data-theme on the script tag). See docs/design.md, "Theming".
+ * Nothing here styles the host page except the cursor while placing a pin.
+ */
+/* :host is the script-tag build's shadow root host. */
+:root,
+:host {
+  /* Outfit, bundled with the package (fonts.css); system fonts until it loads. */
+  --rc-font: "rc-outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --rc-font-size: 0.875rem;
+  --rc-line-height: 1.5;
+  --rc-heading-weight: 700;
+  --rc-bg: #ffffff;
+  --rc-bg-subtle: #f7f7f7;
+  --rc-fg: #000000;
+  --rc-fg-muted: #5c5c5c;
+  --rc-border: #bfbfbf;
+  /* Boundary of inputs: 3:1 or more against --rc-bg (WCAG 1.4.11). */
+  --rc-border-strong: #757575;
+  /* Outline of panels: the toolbar, popover, list and notices. */
+  --rc-edge: #000000;
+  --rc-dim: rgb(0 0 0 / 0.06);
+  /* Primary buttons and pressed toggles. */
+  --rc-accent: #000000;
+  --rc-accent-fg: #ffffff;
+  --rc-accent-hover: #262626;
+  --rc-accent-active: #4d4d4d;
+  /* Pins and list badges: the brand ink, 4.7:1 with white initials. */
+  --rc-pin-fg: #ffffff;
+  --rc-pin-radius: 0;
+  --rc-pin-border: #ffffff;
+  --rc-link: #000000;
+  --rc-danger: #b42318;
+  --rc-focus: #da0097;
+  --rc-radius: 0px;
+  /* The signature: a solid offset shadow that panels and pins rest on. It never moves. */
+  --rc-shadow: 6px 6px 0 0 var(--rc-edge);
+  --rc-pin-shadow: none;
+  /*
+   * Pin colours, one per person (see pinColor in core). A categorical data
+   * palette at even lightness, ordered so neighbours stay apart with colour
+   * blindness; each carries white initials at 4.5:1 or more. Override any of
+   * them, or set --rc-pin-bg to give everyone one colour. Both themes use
+   * these; the overlay sets --rc-pin-color per person.
+   */
+  --rc-pin-1: #da0097;
+  --rc-pin-2: #cf4800;
+  --rc-pin-3: #0076d3;
+  --rc-pin-4: #00883d;
+  --rc-pin-5: #8557c8;
+  --rc-pin-6: #a16800;
+  --rc-pin-7: #0080a0;
+  --rc-pin-8: #c43e49;
+  /* Buttons stay calm (Rike Design System, Button motion="calm"): colour and underline, nothing moves. */
+  --rc-hover-decoration: underline;
+  /*
+   * The highest z-index there is. Every overlay layer uses it and paints in
+   * DOM order (pins, toolbar, list, popover), and the overlay sits last in
+   * <body>, so it stays above page content that also uses the maximum.
+   */
+  --rc-z: 2147483647;
+  --rc-pin-size: 32px;
+  --rc-popover-width: 320px;
+  --rc-sidebar-width: 340px;
+}
+
+/*
+ * The quiet theme: system font, soft shadows, rounded corners, blue accent.
+ * :where() keeps it at zero specificity, so your own --rc-* rules on
+ * .rc-root still win. In the script-tag build the host carries the theme.
+ * "auto" starts from here; match-page.ts then sets what it reads from the page.
+ */
+:where(.rc-root[data-rc-theme="neutral"], .rc-root[data-rc-theme="auto"]),
+:host([data-rc-theme="neutral"]),
+:host([data-rc-theme="auto"]) {
+  --rc-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --rc-line-height: 1.45;
+  --rc-heading-weight: 600;
+  --rc-bg-subtle: #f6f8fa;
+  --rc-fg: #1f2328;
+  --rc-fg-muted: #59636e;
+  --rc-border: #d1d9e0;
+  --rc-border-strong: #818b98;
+  --rc-edge: #d1d9e0;
+  --rc-accent: #0b57d0;
+  --rc-accent-fg: #ffffff;
+  --rc-accent-hover: #0a4ab1;
+  --rc-accent-active: #083d92;
+  --rc-pin-fg: #ffffff;
+  --rc-pin-radius: 50%;
+  --rc-link: #0b57d0;
+  --rc-danger: #b3261e;
+  --rc-focus: #0b57d0;
+  --rc-radius: 8px;
+  --rc-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 8px 24px rgb(0 0 0 / 0.12);
+  --rc-pin-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 8px 24px rgb(0 0 0 / 0.12);
+  --rc-hover-decoration: none;
+}
+
+/* "auto": hover and press follow the accent, so overriding --rc-accent is enough. */
+:where(.rc-root[data-rc-theme="auto"]),
+:host([data-rc-theme="auto"]) {
+  /* Towards the text colour, so the label never gets harder to read; the underline shows when the two are the same. */
+  --rc-accent-hover: color-mix(in srgb, var(--rc-accent) 88%, var(--rc-fg));
+  --rc-accent-active: color-mix(in srgb, var(--rc-accent) 78%, var(--rc-fg));
+  --rc-hover-decoration: underline;
+}
+
+/*
+ * Placing: the cursor becomes a small pin (its point is the hot spot) until
+ * the mouse moves; then the real pin follows the mouse and the cursor hides.
+ */
+html[data-rc-placing],
+html[data-rc-placing] * {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M8 1H24V17H8Z' fill='%23da0097' stroke='white' stroke-width='2'/%3E%3Cpath d='M13 24H19V30H13Z' fill='%23da0097' stroke='white' stroke-width='2'/%3E%3Cpath d='M15 16H17V25H15Z' fill='%23da0097'/%3E%3C/svg%3E")
+      16 27,
+    crosshair !important;
+}
+
+html[data-rc-placing="neutral"],
+html[data-rc-placing="neutral"] * {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='9' r='8' fill='%230b57d0' stroke='white' stroke-width='2'/%3E%3Ccircle cx='16' cy='27' r='3' fill='%230b57d0' stroke='white' stroke-width='2'/%3E%3Cpath d='M15 16H17V25H15Z' fill='%230b57d0'/%3E%3C/svg%3E")
+      16 27,
+    crosshair !important;
+}
+
+html[data-rc-carrying],
+html[data-rc-carrying] * {
+  cursor: none !important;
+}
+
+/* Placing: the page dims slightly. Clicks pass through to the page. */
+.rc-dim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--rc-z);
+  background: var(--rc-dim);
+  pointer-events: none;
+}
+
+.rc-root {
+  font-family: var(--rc-font);
+  font-size: var(--rc-font-size);
+  line-height: var(--rc-line-height);
+  color: var(--rc-fg);
+}
+
+.rc-root *,
+.rc-root *::before,
+.rc-root *::after {
+  box-sizing: border-box;
+}
+
+.rc-root :where(h2, h3, p, ol, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+.rc-root :where(button, input, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+.rc-root :focus-visible {
+  outline: 3px solid var(--rc-focus);
+  outline-offset: 2px;
+}
+
+.rc-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rc-muted,
+.rc-hint {
+  color: var(--rc-fg-muted);
+  font-size: 0.9em;
+}
+
+.rc-error {
+  color: var(--rc-danger);
+  font-size: 0.9em;
+}
+
+.rc-notice {
+  background: var(--rc-bg-subtle);
+  border: 1px solid var(--rc-border);
+  border-radius: max(0px, calc(var(--rc-radius) - 2px));
+  padding: 8px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/*
+ * Layer: document coordinates, so pins scroll with the page. As wide as the
+ * viewport and clipped sideways, so a pin near the right edge can't widen
+ * the page.
+ */
+.rc-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.rc-pin-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--rc-z);
+}
+
+/*
+ * A map pin: the head stands centred above its point on a short stem, and
+ * the point (.rc-pin-point) sits exactly on the spot. While dragged, the
+ * head swings from the point (--rc-swing, set in Pins.tsx).
+ */
+.rc-pin {
+  position: absolute;
+  left: calc(var(--rc-pin-size) / -2);
+  bottom: 12px;
+  transform-origin: 50% calc(100% + 12px);
+  rotate: var(--rc-swing, 0deg);
+  /* Above its point, so the stem covers the point's outline. */
+  z-index: 1;
+  width: var(--rc-pin-size);
+  height: var(--rc-pin-size);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--rc-pin-border);
+  border-radius: var(--rc-pin-radius);
+  background: var(--rc-pin-bg, var(--rc-pin-color, var(--rc-pin-1)));
+  color: var(--rc-pin-fg);
+  font-weight: 700;
+  /* Two initials ("WM") fit inside the border with room to spare. */
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  box-shadow: var(--rc-pin-shadow);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.rc-pin[data-dragging] {
+  cursor: grabbing;
+}
+
+/*
+ * The stem, from the head down to the point; it swings with the head. It
+ * crosses both white outlines, so head, stem and point read as one piece.
+ */
+.rc-pin::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 12px;
+  margin-left: -1px;
+  background: var(--rc-pin-bg, var(--rc-pin-color, var(--rc-pin-1)));
+}
+
+/* A pin with a count sits above its neighbours, so close pins never hide the number. */
+/* (--rc-z is already the highest layer, so the others step down one instead.) */
+.rc-pin-frame:not(:has(.rc-pin-count)) {
+  z-index: calc(var(--rc-z) - 1);
+}
+
+/* The pin being placed, carried or saved stays on top of all the others. */
+.rc-pin-frame:has(.rc-pin-draft) {
+  z-index: var(--rc-z);
+}
+
+/* The number of comments in the thread, on the pin's top-right corner. */
+.rc-pin-count {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 3px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--rc-pin-border);
+  border-radius: var(--rc-pin-radius);
+  background: var(--rc-fg);
+  color: var(--rc-bg);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.rc-pin-point {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--rc-pin-border);
+  border-radius: var(--rc-pin-radius);
+  background: var(--rc-pin-bg, var(--rc-pin-color, var(--rc-pin-1)));
+  pointer-events: none;
+}
+
+.rc-pin[data-resolved]::after,
+.rc-pin[data-resolved] + .rc-pin-point {
+  background: var(--rc-fg-muted);
+}
+
+/* The Move handle really drags the pin, so it shows the grab cursor. */
+.rc-move-handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.rc-move-handle:active {
+  cursor: grabbing;
+}
+
+/* While the pin is dragged, its popover steps aside and comes back where the pin lands. */
+.rc-popover[data-dragging] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rc-pin[data-resolved] {
+  background: var(--rc-fg-muted);
+}
+
+.rc-pin-frame[data-detached] .rc-pin {
+  border-style: dashed;
+  border-color: var(--rc-fg);
+}
+
+.rc-pin-draft {
+  pointer-events: none;
+}
+
+/* Fixed to the viewport; usePopoverPosition keeps it on screen. Rendered last in the overlay, so above the list and toolbar. */
+.rc-popover {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--rc-z);
+  width: var(--rc-popover-width);
+  max-width: calc(100vw - 16px);
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  background: var(--rc-bg);
+  border: 1px solid var(--rc-edge);
+  border-radius: var(--rc-radius);
+  box-shadow: var(--rc-shadow);
+  padding: 12px;
+}
+
+.rc-thread {
+  display: grid;
+  gap: 10px;
+}
+
+.rc-thread-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rc-thread-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rc-thread-title {
+  font-size: 1em;
+  font-weight: var(--rc-heading-weight);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rc-badge {
+  font-size: 0.8em;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: calc(var(--rc-radius) * 99);
+  border: 1px solid var(--rc-border);
+  color: var(--rc-fg-muted);
+}
+
+.rc-comments {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.rc-comment-meta {
+  font-size: 0.9em;
+}
+
+.rc-comment-author {
+  font-weight: var(--rc-heading-weight);
+}
+
+.rc-comment-body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Links in comments: underlined so they don't rely on colour, thicker on hover. */
+.rc-link {
+  color: var(--rc-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.rc-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.rc-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rc-composer {
+  display: grid;
+  gap: 8px;
+}
+
+.rc-field {
+  display: grid;
+  gap: 4px;
+}
+
+.rc-field > label {
+  font-weight: var(--rc-heading-weight);
+  font-size: 0.9em;
+}
+
+.rc-input {
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 8px;
+  background: var(--rc-bg);
+  border: 1px solid var(--rc-border-strong);
+  border-radius: max(0px, calc(var(--rc-radius) - 2px));
+}
+
+.rc-input:focus-visible {
+  outline-offset: 0;
+}
+
+.rc-input[aria-invalid="true"] {
+  border-color: var(--rc-danger);
+}
+
+.rc-input::placeholder {
+  color: var(--rc-fg-muted);
+  opacity: 1;
+}
+
+.rc-textarea {
+  resize: vertical;
+}
+
+/* Pictures in the comment box: dropping a file outlines the box. */
+.rc-composer-wrap[data-dropping] {
+  outline: 2px dashed var(--rc-focus);
+  outline-offset: 4px;
+}
+
+/* "Add picture" sits at the start of the button row, away from Post. */
+.rc-composer-add-picture {
+  margin-inline-end: auto;
+}
+
+.rc-actions:has(.rc-composer-add-picture) {
+  flex-wrap: wrap;
+}
+
+.rc-picture-drafts,
+.rc-pictures {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.rc-picture-draft {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.rc-picture-draft-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border: 1px solid var(--rc-border);
+  border-radius: max(0px, calc(var(--rc-radius) - 2px));
+  background: var(--rc-bg-subtle);
+}
+
+.rc-picture-draft[data-uploading] .rc-picture-draft-thumb {
+  opacity: 0.6;
+}
+
+.rc-picture-draft-fields {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rc-picture-draft-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.rc-picture-draft-row .rc-hint {
+  margin-inline-end: auto;
+}
+
+/* A posted picture: at most 240 px either way, its own aspect ratio, opens in full in a new tab. */
+.rc-picture-link {
+  display: inline-block;
+  max-width: 100%;
+  border-radius: max(0px, calc(var(--rc-radius) - 2px));
+}
+
+.rc-picture {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 240px);
+  max-height: 240px;
+  border: 1px solid var(--rc-border);
+  border-radius: max(0px, calc(var(--rc-radius) - 2px));
+  background: var(--rc-bg-subtle);
+}
+
+.rc-picture-link:hover .rc-picture {
+  border-color: var(--rc-border-strong);
+}
+
+.rc-picture-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: min(100%, 240px);
+  max-height: 240px;
+  min-height: 48px;
+  padding: 8px;
+  text-align: center;
+  border: 1px solid var(--rc-border);
+  border-radius: max(0px, calc(var(--rc-radius) - 2px));
+  background: var(--rc-bg-subtle);
+}
+
+.rc-passcode {
+  display: grid;
+  gap: 8px;
+}
+
+.rc-disclosure-heading {
+  font: inherit;
+}
+
+.rc-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.rc-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--rc-edge);
+  border-radius: max(0px, calc(var(--rc-radius) - 2px));
+  background: var(--rc-bg);
+  cursor: pointer;
+}
+
+.rc-button:hover {
+  background: var(--rc-bg-subtle);
+  text-decoration: var(--rc-hover-decoration);
+}
+
+.rc-button:active {
+  background: color-mix(in srgb, var(--rc-fg) 10%, var(--rc-bg));
+}
+
+.rc-button[aria-disabled="true"],
+.rc-button[data-pending] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.rc-button-small {
+  min-height: 28px;
+  padding: 2px 8px;
+  font-size: 0.9em;
+}
+
+.rc-button-primary {
+  background: var(--rc-accent);
+  border-color: var(--rc-accent);
+  color: var(--rc-accent-fg);
+}
+
+.rc-button-primary:hover {
+  background: var(--rc-accent-hover);
+}
+
+.rc-button-primary:active {
+  background: var(--rc-accent-active);
+}
+
+.rc-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: max(0px, calc(var(--rc-radius) - 2px));
+  background: transparent;
+  cursor: pointer;
+}
+
+.rc-icon-button-small {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+}
+
+.rc-icon-button:hover {
+  background: var(--rc-bg-subtle);
+}
+
+.rc-icon-button:active {
+  background: color-mix(in srgb, var(--rc-fg) 10%, var(--rc-bg));
+}
+
+.rc-icon-button[aria-pressed="true"],
+.rc-icon-button[aria-expanded="true"] {
+  background: var(--rc-accent);
+  color: var(--rc-accent-fg);
+}
+
+.rc-link-button {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  min-height: 24px;
+  color: var(--rc-link);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.rc-link-button:hover {
+  text-decoration-thickness: 4px;
+}
+
+.rc-toolbar {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: var(--rc-z);
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--rc-bg);
+  border: 1px solid var(--rc-edge);
+  border-radius: var(--rc-radius);
+  box-shadow: var(--rc-shadow);
+}
+
+.rc-icon {
+  display: inline-flex;
+}
+
+.rc-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--rc-heading-weight);
+  font-size: 0.9em;
+}
+
+.rc-toolbar-notice,
+.rc-placing-hint {
+  position: fixed;
+  right: 16px;
+  bottom: 68px;
+  z-index: var(--rc-z);
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 8px 12px;
+  background: var(--rc-bg);
+  border: 1px solid var(--rc-edge);
+  border-radius: var(--rc-radius);
+  box-shadow: var(--rc-shadow);
+}
+
+.rc-placing-hint {
+  pointer-events: none;
+}
+
+.rc-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rc-sidebar {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  bottom: 68px;
+  z-index: var(--rc-z);
+  width: var(--rc-sidebar-width);
+  max-width: calc(100vw - 32px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background: var(--rc-bg);
+  border: 1px solid var(--rc-edge);
+  border-radius: var(--rc-radius);
+  box-shadow: var(--rc-shadow);
+}
+
+.rc-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rc-sidebar-title {
+  font-size: 1.05em;
+  font-weight: var(--rc-heading-weight);
+}
+
+.rc-sidebar-title:focus {
+  outline: none;
+}
+
+.rc-sidebar-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rc-empty {
+  color: var(--rc-fg-muted);
+}
+
+.rc-thread-list {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+.rc-thread-item {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: max(0px, calc(var(--rc-radius) - 2px));
+  background: none;
+  cursor: pointer;
+}
+
+.rc-thread-item:hover {
+  background: var(--rc-bg-subtle);
+  border-color: var(--rc-border);
+  text-decoration: var(--rc-hover-decoration);
+}
+
+.rc-thread-initials {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--rc-pin-radius);
+  background: var(--rc-pin-bg, var(--rc-pin-color, var(--rc-pin-1)));
+  color: var(--rc-pin-fg);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.rc-thread-item[data-resolved] .rc-thread-initials {
+  background: var(--rc-fg-muted);
+}
+
+.rc-thread-summary {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rc-thread-snippet {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+/* A pin that was just resolved: a picture of it, on its way out (farewell.tsx). */
+.rc-pin-leaving,
+.rc-pin-leaving * {
+  pointer-events: none;
+}
+
+/* Its colour stays inside the white edge, or a hairline shows as it stretches. */
+.rc-pin-leaving .rc-pin {
+  background-clip: padding-box;
+}
+
+.rc-pin-initials,
+.rc-pin-check {
+  grid-area: 1 / 1;
+}
+
+.rc-pin-check {
+  width: 22px;
+  height: 22px;
+}
+
+.rc-pin-check path {
+  stroke-dasharray: 1;
+}
+
+/* The middle of the pin's head: the sparks fly out from here. */
+.rc-sparks {
+  position: absolute;
+  bottom: calc(12px + var(--rc-pin-size) / 2);
+  left: 0;
+}
+
+.rc-sparks i {
+  position: absolute;
+  left: -1.5px;
+  bottom: 0;
+  width: 3px;
+  height: 9px;
+  transform-origin: 50% 100%;
+  scale: 0;
+  background: var(--rc-pin-bg, var(--rc-pin-color, var(--rc-pin-1)));
+}
+
+/*
+ * Motion: CSS only, under ~200 ms, only transform and
+ * opacity, and none at all when reduced motion is asked for. Frequent
+ * actions (opening a thread, typing, hover) get almost none.
+ * The one longer moment is a pin leaving once it's resolved: nothing waits for it.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .rc-pin {
+    transition: transform 120ms ease;
+  }
+  .rc-pin:hover:not(.rc-pin-draft) {
+    transform: scale(1.06);
+  }
+  /* The composer and threads open out of the pin. */
+  .rc-popover {
+    animation: rc-pop 140ms ease-out;
+  }
+  /* A new comment from someone else: the pin pulses once. */
+  .rc-pin[data-fresh] {
+    animation: rc-pulse 600ms ease-out 1;
+  }
+  /* Resolved: a hop as the check draws, a moment to see it, then down into the spot. */
+  .rc-pin-leaving .rc-pin {
+    animation: rc-done 1150ms linear both;
+  }
+  .rc-pin-leaving .rc-pin-initials,
+  .rc-pin-leaving .rc-pin-count {
+    animation: rc-shrink 140ms 120ms ease-in both;
+  }
+  .rc-pin-leaving .rc-pin-check path {
+    animation: rc-draw 240ms 260ms cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
+  .rc-pin-leaving .rc-sparks i {
+    animation: rc-spark 420ms 340ms cubic-bezier(0.1, 0.7, 0.3, 1);
+  }
+  .rc-pin-leaving .rc-pin-point {
+    animation: rc-shrink 130ms 1020ms ease-in both;
+  }
+  .rc-sidebar {
+    animation: rc-slide 180ms ease-out;
+  }
+  .rc-dim,
+  .rc-toast {
+    animation: rc-fade 160ms ease-out;
+  }
+}
+
+@keyframes rc-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes rc-pulse {
+  40% {
+    transform: scale(1.25);
+  }
+}
+
+/* Turns and stretches on its point, where .rc-pin has its transform origin. */
+@keyframes rc-done {
+  0%,
+  9% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  17% {
+    transform: scale(1.16, 0.82);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  29% {
+    transform: scale(0.9, 1.2);
+    animation-timing-function: ease-in;
+  }
+  39% {
+    transform: scale(1.07, 0.93);
+    animation-timing-function: ease-out;
+  }
+  47%,
+  76% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  83% {
+    transform: scale(1.08);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  97%,
+  100% {
+    transform: scale(0);
+  }
+}
+
+@keyframes rc-shrink {
+  to {
+    transform: scale(0);
+  }
+}
+
+@keyframes rc-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Out from the head, long at first, gone at the end. */
+@keyframes rc-spark {
+  0% {
+    transform: translateY(-20px);
+    scale: 1;
+  }
+  100% {
+    transform: translateY(-38px) scaleY(0);
+    scale: 1;
+  }
+}
+
+@keyframes rc-slide {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes rc-fade {
+  from {
+    opacity: 0;
+  }
+}

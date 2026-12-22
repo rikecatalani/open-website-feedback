@@ -1,0 +1,8 @@
+{
+  "$comment": "Extra projects for running the Playwright suite against your own deployment (RC_E2E_BASE_URL). Replace https://your-deployment.example with your deployment's address and the passcode hash with one from pnpm hash:passcode, then add these to RC_PROJECTS. The demo project (pk_demo) is built in.",
+  "projects": [
+    { "id": "e2e-passcode", "publicKey": "pk_passcode", "name": "Passcode test", "allowedOrigins": ["https://your-deployment.example"], "requiresPasscode": true, "passcodeHash": "scrypt$REPLACE_WITH_OUTPUT_OF_pnpm_hash-passcode" },
+    { "id": "e2e-ratelimit", "publicKey": "pk_ratelimit", "name": "Tight rate limit", "allowedOrigins": ["https://your-deployment.example"], "requiresPasscode": false, "settings": { "limits": { "writesPerGuestPerMinute": 3 } } },
+    { "id": "e2e-elsewhere", "publicKey": "pk_elsewhere", "name": "Another website's project", "allowedOrigins": ["https://not-this-site.example"], "requiresPasscode": false }
+  ]
+}

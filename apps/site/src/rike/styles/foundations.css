@@ -1,0 +1,30 @@
+/* Values that stay the same in every theme and on every surface. */
+:root {
+  --radius: 0rem;
+
+  /* Fluid sizes run from a 375px to a 1440px viewport. */
+  --type-display-size: clamp(8rem, 5.887rem + 9.014vw, 14rem);
+  --type-title-size: clamp(3rem, 2.296rem + 3.005vw, 5rem);
+  --type-heading-size: 2rem;
+  --type-lead-size: 1.25rem;
+  --type-body-size: 1rem;
+  --type-caption-size: 0.875rem;
+
+  --layout-page: 90rem;
+  --layout-gutter: clamp(1rem, 0.648rem + 1.502vw, 2rem);
+  --layout-section: clamp(4rem, 2.592rem + 6.009vw, 8rem);
+
+  /* The signature: a solid offset shadow that shrinks when pressed. */
+  --edge-rest: 1px;
+  --edge-active: 2px;
+  --offset-raised: 11px;
+  --offset-pressed: 6px;
+
+  --duration-fast: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+  }
+}

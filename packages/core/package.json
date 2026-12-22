@@ -1,0 +1,52 @@
+{
+  "name": "open-website-feedback-core",
+  "version": "0.1.0",
+  "description": "Types, adapter interface, validation and export for open-website-feedback. No DOM.",
+  "keywords": [
+    "website-feedback",
+    "visual-feedback",
+    "feedback-widget",
+    "feedback-tool",
+    "comments",
+    "pinned-comments",
+    "annotation",
+    "design-review",
+    "prototype",
+    "self-hosted",
+    "open-source",
+    "vercel",
+    "liveblocks-alternative",
+    "marker-io-alternative",
+    "bugherd-alternative"
+  ],
+  "homepage": "https://github.com/rikecatalani/open-website-feedback#readme",
+  "bugs": {
+    "url": "https://github.com/rikecatalani/open-website-feedback/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rikecatalani/open-website-feedback.git",
+    "directory": "packages/core"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepack": "cp ../../LICENSE ."
+  }
+}

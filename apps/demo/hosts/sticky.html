@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Host test: sticky header and scrolling containers</title>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; }
+      header { position: sticky; top: 0; z-index: 10; background: #20232a; color: white; padding: 16px; }
+      main { padding: 16px; }
+      .scroller { height: 240px; overflow: auto; border: 2px solid #888; margin: 16px 0; }
+      .scroller li { padding: 12px; border-bottom: 1px solid #ddd; }
+      .tall { height: 1600px; background: linear-gradient(#fff, #eef); padding: 16px; }
+    </style>
+  </head>
+  <body>
+    <header id="site-header"><strong>Sticky header</strong></header>
+    <main>
+      <h1>Sticky header and a scrolling box</h1>
+      <div class="scroller" id="scroller" tabindex="0" aria-label="Scrolling list">
+        <ul>
+          <li id="row-1">Row 1</li><li id="row-2">Row 2</li><li id="row-3">Row 3</li><li id="row-4">Row 4</li>
+          <li id="row-5">Row 5</li><li id="row-6">Row 6</li><li id="row-7">Row 7</li><li id="row-8">Row 8</li>
+          <li id="row-9">Row 9</li><li id="row-10">Row 10</li><li id="row-11">Row 11</li><li id="row-12">Row 12</li>
+        </ul>
+      </div>
+      <div class="tall" id="tall"><p id="far-text">Text further down the page.</p></div>
+    </main>
+    <script type="module" src="/src/embed-entry.ts" data-project-key="pk_demo" data-api="http://localhost:8787/api/v1"></script>
+  </body>
+</html>

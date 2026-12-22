@@ -1,0 +1,10 @@
+{
+  "name": "open-website-feedback",
+  "version": "0.1.0",
+  "description": "Add pinned website comments to a prototype, and bring the feedback back into Claude.",
+  "author": { "name": "Rike Catalani" },
+  "homepage": "https://github.com/rikecatalani/open-website-feedback#readme",
+  "repository": "https://github.com/rikecatalani/open-website-feedback",
+  "license": "MIT",
+  "keywords": ["website-feedback", "design-review", "comments", "prototype"]
+}

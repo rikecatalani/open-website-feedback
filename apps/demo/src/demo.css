@@ -1,0 +1,97 @@
+/* The stand-in website. Not part of the package. */
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2328;
+  background: #f6f8fa;
+}
+body {
+  margin: 0;
+}
+.demo-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: #fff;
+  border-bottom: 1px solid #d1d9e0;
+  flex-wrap: wrap;
+}
+.demo-header nav {
+  display: flex;
+  gap: 16px;
+}
+.demo-header a {
+  color: #0b57d0;
+}
+.demo-header a[aria-current="page"] {
+  font-weight: 600;
+  color: inherit;
+}
+.demo-reset {
+  margin-left: auto;
+  font: inherit;
+  padding: 4px 10px;
+  border: 1px solid #d1d9e0;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+.demo-main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.demo-lead {
+  max-width: 64ch;
+  line-height: 1.5;
+}
+.demo-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.demo-card,
+.demo-panel {
+  background: #fff;
+  border: 1px solid #d1d9e0;
+  border-radius: 8px;
+  padding: 16px;
+}
+.demo-card h2,
+.demo-panel h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+.demo-value {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0;
+}
+.demo-note {
+  color: #59636e;
+  margin: 4px 0 0;
+}
+.demo-panel p {
+  line-height: 1.6;
+  max-width: 70ch;
+}
+.demo-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #d1d9e0;
+}
+.demo-table th,
+.demo-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #d1d9e0;
+}
+.demo-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

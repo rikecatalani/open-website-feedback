@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Host test: own tokens on top of auto</title>
+    <style>
+      :root { --brand: #7a1fa2; --brand-text: #ffffff; --corner: 3px; }
+      body { margin: 0; padding: 48px; background: #ffffff; color: #222222; font-family: Verdana, sans-serif; }
+      .button { border: 0; background: #0a7d33; color: #fff; padding: 12px 20px; border-radius: 12px; }
+      /* The design system's tokens, mapped onto the comment tool's. */
+      [data-rc-host] { --rc-accent: var(--brand); --rc-accent-fg: var(--brand-text); --rc-radius: var(--corner); }
+    </style>
+  </head>
+  <body>
+    <h1>Own tokens</h1>
+    <p id="intro">Rules on the comment tool's host win over what it reads from the page.</p>
+    <button type="button" class="button">A green button</button>
+    <script type="module" src="/src/embed-entry.ts" data-project-key="pk_demo" data-api="http://localhost:8787/api/v1" data-theme="auto"></script>
+  </body>
+</html>

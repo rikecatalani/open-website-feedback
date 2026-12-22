@@ -1,0 +1,23 @@
+{
+  "name": "open-website-feedback-api",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The comments service: on Vercel (Functions + Blob), or on your own server with files on disk.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "tsx src/local-server.ts",
+    "vercel-build": "cd ../.. && pnpm exec tsx scripts/check-config.ts && pnpm --filter open-website-feedback-core build && pnpm --filter open-website-feedback-api typecheck && VITE_RC_API=/api/v1 VITE_RC_KEY=pk_demo VITE_RC_POLL_MS=5000 pnpm --filter \"open-website-feedback-demo...\" build && rm -rf apps/api/public && cp -R apps/demo/dist apps/api/public && rm -rf apps/api/public/hosts && pnpm --filter open-website-feedback-demo build:embed && mkdir -p apps/api/public/v1 && cp apps/demo/dist-embed/open-website-feedback.js apps/api/public/v1/ && cp -R packages/react/src/fonts apps/api/public/v1/fonts"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "@vercel/firewall": "^1.2.6",
+    "open-website-feedback-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.12"
+  }
+}

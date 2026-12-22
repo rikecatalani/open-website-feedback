@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+coverage/
+.DS_Store
+**/.data/
+test-results/
+playwright-report/
+apps/demo/dist-embed/
+scripts/out/
+apps/api/public/
+# Licence copies made by prepack
+packages/*/LICENSE
+packages/*/NOTICE
+packages/*/LICENSES/
+apps/site/dist-ssr/
+# Your own server (compose.yaml): your sites and comments
+/projects.json
+/data/

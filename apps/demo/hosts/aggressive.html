@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Host test: aggressive global CSS</title>
+    <style>
+      /* The kind of CSS that breaks embedded widgets. */
+      * { all: unset !important; }
+      html { display: block !important; font-size: 28px !important; }
+      body { display: block !important; position: relative !important; margin: 37px !important; font-family: "Comic Sans MS", cursive !important; color: magenta !important; text-transform: uppercase !important; letter-spacing: 3px !important; line-height: 3 !important; }
+      div, section, p, h1, h2, button { display: block !important; }
+      button { border: 4px dashed lime !important; padding: 8px !important; cursor: pointer !important; }
+      section { position: relative !important; z-index: 2147483647 !important; background: #ffe !important; padding: 12px !important; margin: 24px 0 !important; }
+      div[data-rc-host] * , [data-rc-host] { color: red !important; font-size: 50px !important; }
+      script, style, head, title { display: none !important; }
+      /* Rules that would make the overlay's host a containing block or hide it. */
+      body > div, [data-rc-host] { transform: translateX(13px) !important; filter: blur(0) !important; contain: paint !important; display: none !important; opacity: 0.2 !important; }
+    </style>
+  </head>
+  <body>
+    <h1>Aggressive CSS page</h1>
+    <p>Global resets, !important everywhere, a positioned body with margins, and sections at the highest z-index.</p>
+    <section id="target-1"><h2>Target one</h2><p>Pin me.</p></section>
+    <section id="target-2"><h2>Target two</h2><p>And me.</p></section>
+    <script type="module" src="/src/embed-entry.ts" data-project-key="pk_demo" data-api="http://localhost:8787/api/v1"></script>
+  </body>
+</html>

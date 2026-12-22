@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Host test: client-side routes</title>
+    <style>body { font-family: system-ui, sans-serif; margin: 24px; } nav a { margin-right: 12px; }</style>
+  </head>
+  <body>
+    <nav aria-label="Main"><a href="/hosts/spa/one" data-route>Page one</a><a href="/hosts/spa/two" data-route>Page two</a></nav>
+    <main id="view"></main>
+    <script>
+      // A tiny single-page app: pushState, no reloads.
+      function render() {
+        var two = location.pathname.endsWith("/two")
+        document.getElementById("view").innerHTML = two
+          ? '<h1 id="title-two">Page two</h1><p id="text-two">Second view.</p>'
+          : '<h1 id="title-one">Page one</h1><p id="text-one">First view.</p>'
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest("a[data-route]")
+        if (!a) return
+        e.preventDefault()
+        history.pushState(null, "", a.getAttribute("href"))
+        render()
+      })
+      window.addEventListener("popstate", render)
+      render()
+    </script>
+    <script type="module" src="/src/embed-entry.ts" data-project-key="pk_demo" data-api="http://localhost:8787/api/v1"></script>
+  </body>
+</html>

@@ -1,0 +1,90 @@
+{
+  "$comment": "Local-only test projects for the dev server and the Playwright tests. Passcodes here are fake dev values, hashed at startup. Never put real keys here.",
+  "projects": [
+    {
+      "id": "demo",
+      "publicKey": "pk_demo",
+      "name": "Demo site",
+      "allowedOrigins": [
+        "http://localhost:5178",
+        "http://127.0.0.1:5178"
+      ],
+      "requiresPasscode": false,
+      "settings": {
+        "limits": {
+          "writesPerIpPerMinute": 2000,
+          "readsPerIpPerMinute": 20000,
+          "writesPerGuestPerMinute": 200
+        }
+      }
+    },
+    {
+      "id": "passcode",
+      "publicKey": "pk_passcode",
+      "name": "Passcode demo",
+      "allowedOrigins": [
+        "http://localhost:5178",
+        "http://127.0.0.1:5178"
+      ],
+      "requiresPasscode": true,
+      "devPasscode": "letmein-dev",
+      "settings": {
+        "limits": {
+          "readsPerIpPerMinute": 20000,
+          "sessionsPerIpPerMinute": 100
+        }
+      }
+    },
+    {
+      "id": "ratelimit",
+      "publicKey": "pk_ratelimit",
+      "name": "Tight rate limit",
+      "allowedOrigins": [
+        "http://localhost:5178",
+        "http://127.0.0.1:5178"
+      ],
+      "requiresPasscode": false,
+      "settings": {
+        "limits": {
+          "writesPerGuestPerMinute": 3,
+          "readsPerIpPerMinute": 20000
+        }
+      }
+    },
+    {
+      "id": "elsewhere",
+      "publicKey": "pk_elsewhere",
+      "name": "Another website's project",
+      "allowedOrigins": [
+        "https://not-this-site.example"
+      ],
+      "requiresPasscode": false
+    },
+    {
+      "id": "load",
+      "publicKey": "pk_load",
+      "name": "Concurrency test",
+      "allowedOrigins": [
+        "http://localhost:5178"
+      ],
+      "requiresPasscode": false,
+      "settings": {
+        "limits": {
+          "writesPerIpPerMinute": 100000,
+          "writesPerGuestPerMinute": 100000,
+          "readsPerIpPerMinute": 100000
+        }
+      }
+    },
+    {
+      "id": "local-site",
+      "publicKey": "pk_local_site",
+      "name": "Another local site",
+      "allowedOrigins": [
+        "http://localhost:3200",
+        "http://127.0.0.1:3200"
+      ],
+      "requiresPasscode": false
+    }
+  ]
+}

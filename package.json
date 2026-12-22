@@ -1,0 +1,59 @@
+{
+  "name": "open-website-feedback-monorepo",
+  "private": true,
+  "description": "Free, open-source website feedback tool: pinned comments on prototypes, staging and live sites, no login for reviewers. Self-hosted on Vercel or your own server.",
+  "keywords": [
+    "website-feedback",
+    "visual-feedback",
+    "feedback-widget",
+    "feedback-tool",
+    "comments",
+    "pinned-comments",
+    "annotation",
+    "design-review",
+    "prototype",
+    "self-hosted",
+    "open-source",
+    "vercel",
+    "liveblocks-alternative",
+    "marker-io-alternative",
+    "bugherd-alternative"
+  ],
+  "homepage": "https://github.com/rikecatalani/open-website-feedback#readme",
+  "bugs": {
+    "url": "https://github.com/rikecatalani/open-website-feedback/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rikecatalani/open-website-feedback.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test && pnpm test:skill",
+    "test:skill": "node --test scripts/skill-comments.test.mjs",
+    "check": "pnpm build && pnpm typecheck && pnpm test",
+    "dev": "pnpm --filter open-website-feedback-demo dev",
+    "e2e": "pnpm build && playwright test",
+    "load": "tsx scripts/concurrency.ts",
+    "build:server": "node scripts/build-server.mjs",
+    "seed:registry": "tsx scripts/seed-registry.ts",
+    "hash:passcode": "tsx scripts/hash-passcode.ts",
+    "record:showcase": "tsx scripts/record-showcase.ts",
+    "rename": "node scripts/rename.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "~5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,25 @@
+Open Website Feedback (open-website-feedback)
+Copyright (c) 2026 Rike Catalani. Licensed under the MIT License (see LICENSE).
+
+This project includes code adapted from Liveblocks:
+
+  Liveblocks, examples/nextjs-comments-overlay
+  https://github.com/liveblocks/liveblocks
+  Copyright 2021-present Liveblocks
+  Licensed under the Apache License, Version 2.0; the full text is in
+  LICENSES/Apache-2.0.txt (https://www.apache.org/licenses/LICENSE-2.0).
+
+Files containing adapted code keep an Apache-2.0 header saying so and what
+changed:
+
+  packages/react/src/anchor/dom.ts   pin anchoring: selector paths from the
+                                     element under the pointer, fractional
+                                     position inside it, and finding it again
+                                     (from lib/coords.ts)
+
+Changes from the original: rewritten in strict TypeScript; selectors ranked by
+stability (data-comment-target, id, data-testid first) and checked for
+uniqueness; a page-position fallback; no Liveblocks or Radix dependencies.
+
+Ideas (not code) were taken from react-pinmark (MIT) and apostil (MIT); see
+docs/design.md, section 2.

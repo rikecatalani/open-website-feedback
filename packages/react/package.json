@@ -1,0 +1,79 @@
+{
+  "name": "open-website-feedback",
+  "version": "0.1.0",
+  "description": "Free, open-source website feedback: pinned comments for React sites and prototypes, no login for reviewers.",
+  "keywords": [
+    "website-feedback",
+    "visual-feedback",
+    "feedback-widget",
+    "feedback-tool",
+    "comments",
+    "pinned-comments",
+    "annotation",
+    "design-review",
+    "prototype",
+    "self-hosted",
+    "open-source",
+    "vercel",
+    "liveblocks-alternative",
+    "marker-io-alternative",
+    "bugherd-alternative"
+  ],
+  "homepage": "https://github.com/rikecatalani/open-website-feedback#readme",
+  "bugs": {
+    "url": "https://github.com/rikecatalani/open-website-feedback/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rikecatalani/open-website-feedback.git",
+    "directory": "packages/react"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./overlay.css": "./dist/overlay.css",
+    "./fonts.css": "./dist/fonts.css"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "LICENSES"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cp src/styles.css src/overlay.css src/fonts.css dist/ && rm -rf dist/fonts && cp -R src/fonts dist/fonts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepack": "cp ../../LICENSE ../../NOTICE . && rm -rf LICENSES && cp -R ../../LICENSES LICENSES"
+  },
+  "dependencies": {
+    "@react-stately/flags": "^3.2.1",
+    "open-website-feedback-core": "workspace:*",
+    "react-aria-components": "^1.22.1"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "jsdom": "^26.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}

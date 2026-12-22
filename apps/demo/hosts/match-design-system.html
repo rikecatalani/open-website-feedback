@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Host test: matching a design system with light and dark</title>
+    <style>
+      /* A shadcn-style token set in oklch, on a wrapper, with html at 62.5%. */
+      html { font-size: 62.5%; --bg: oklch(0.985 0.01 95); --ink: oklch(0.25 0.03 160); --primary: oklch(0.45 0.11 160); --on-primary: oklch(0.985 0.01 95); }
+      html.dark { --bg: oklch(0.2 0.02 160); --ink: oklch(0.95 0.01 95); --primary: oklch(0.83 0.13 160); --on-primary: oklch(0.2 0.02 160); }
+      body { margin: 0; }
+      .app { min-height: 100vh; background: var(--bg); color: var(--ink); font: 1.6rem/1.6 Georgia, serif; padding: 4rem; box-sizing: border-box; transition: background-color 0.2s, color 0.2s; }
+      .button { appearance: button; border: 0; border-radius: 999px; background: var(--primary); color: var(--on-primary); font: inherit; padding: 1rem 2.4rem; }
+      /* Not the main button: one danger button. */
+      .danger { background: #c00; color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <h1>Garden planner</h1>
+      <p id="intro">A sample page with its own tokens, light and dark. The comment tool should look like it belongs here.</p>
+      <button type="button" class="button">Plan a bed</button>
+      <button type="button" class="button">Add a plant</button>
+      <button type="button" class="button danger">Delete</button>
+      <p><button type="button" class="button" id="dark" onclick="document.documentElement.classList.toggle('dark')">Switch light and dark</button></p>
+    </div>
+    <script type="module" src="/src/embed-entry.ts" data-project-key="pk_demo" data-api="http://localhost:8787/api/v1" data-theme="auto"></script>
+  </body>
+</html>

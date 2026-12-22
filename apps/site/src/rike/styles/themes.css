@@ -1,0 +1,14 @@
+/*
+ * A theme only provides brand colours. surfaces.css picks the right ink.
+ * ink: safe for normal text on that surface's background, not on muted.
+ * art: decoration only, with no contrast guarantee.
+ */
+:root,
+[data-theme="rike"] {
+  --theme-ink-on-light: #da0097;
+  --theme-ink-alt-on-light: #cf4800;
+  --theme-ink-on-dark: #ff5cc8;
+  --theme-ink-alt-on-dark: #ff7a33;
+  --theme-art-from: #da0097;
+  --theme-art-to: #cf4800;
+}

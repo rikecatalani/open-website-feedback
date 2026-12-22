@@ -1,0 +1,100 @@
+/* Type roles use type-* so class merging never confuses them with text-* colours. */
+@utility type-display {
+  font-size: var(--type-display-size);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+@utility type-title {
+  font-size: var(--type-title-size);
+  font-weight: 800;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+@utility type-heading {
+  font-size: var(--type-heading-size);
+  font-weight: 800;
+  line-height: 1.125;
+  text-wrap: balance;
+}
+
+@utility type-lead {
+  font-size: var(--type-lead-size);
+  line-height: 1.6;
+}
+
+@utility type-body {
+  font-size: var(--type-body-size);
+  line-height: 1.6;
+}
+
+@utility type-caption {
+  font-size: var(--type-caption-size);
+  line-height: 1.5;
+}
+
+/* These read --foreground on the element itself, so they follow its surface. */
+@utility edge {
+  box-shadow:
+    0 0 0 var(--edge-rest) var(--foreground),
+    0 0 0 0 var(--foreground);
+}
+
+@utility edge-raised {
+  box-shadow:
+    0 0 0 var(--edge-active) var(--foreground),
+    var(--offset-raised) var(--offset-raised) 0 0 var(--foreground);
+}
+
+@utility edge-pressed {
+  box-shadow:
+    0 0 0 var(--edge-rest) var(--foreground),
+    var(--offset-pressed) var(--offset-pressed) 0 0 var(--foreground);
+}
+
+@utility motion-fast {
+  transition-property:
+    color, background-color, box-shadow, text-decoration-color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: ease;
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 4px;
+  }
+}
+
+@utility text-brand-gradient {
+  background-image: linear-gradient(
+    135deg,
+    var(--brand-ink),
+    var(--brand-ink-alt)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  @media (forced-colors: active) {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* Redrawn as masks, so dividers take the current text colour. */
+@utility divider-zigzag {
+  height: 1.5rem;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='24' viewBox='0 0 26 24'%3E%3Cpath d='M-13 6L0 18L13 6L26 18L39 6' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E")
+    repeat-x left center;
+}
+
+@utility divider-squiggle {
+  height: 1.5rem;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='24' viewBox='0 0 32 24'%3E%3Cpath d='M-16 12Q-8 2 0 12T16 12T32 12T48 12' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E")
+    repeat-x left center;
+}

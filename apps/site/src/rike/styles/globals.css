@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./tokens.css";
+@import "./shadcn.css";
+@import "./utilities.css";
+
+/* Lets shadcn's dark: classes follow the inverse surface. */
+@custom-variant dark (&:where([data-surface="inverse"], [data-surface="inverse"] *));
+
+@source "../../**/*.{ts,tsx}";
+
+@theme inline {
+  --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-ink-alt: var(--brand-ink-alt);
+  --color-brand-art-from: var(--brand-art-from);
+  --color-brand-art-to: var(--brand-art-to);
+  --color-data-1: var(--data-1);
+  --color-data-2: var(--data-2);
+  --color-data-3: var(--data-3);
+  --color-data-4: var(--data-4);
+  --color-data-5: var(--data-5);
+  --color-data-6: var(--data-6);
+  --color-data-7: var(--data-7);
+  --color-data-8: var(--data-8);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --container-page: var(--layout-page);
+  --spacing-gutter: var(--layout-gutter);
+  --spacing-section: var(--layout-section);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  /* Pointer: anything that acts on a click shows it. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  summary,
+  label[for],
+  select:not(:disabled),
+  input:is(
+      [type="checkbox"],
+      [type="radio"],
+      [type="range"],
+      [type="file"]
+    ):not(:disabled),
+  [data-slot="checkbox"]:not([data-disabled]),
+  [data-slot="collapsible-trigger"]:not([data-disabled]) {
+    cursor: pointer;
+  }
+
+  /* Not allowed: disabled controls say so instead of looking clickable. */
+  :disabled,
+  [aria-disabled="true"],
+  [data-disabled] {
+    cursor: not-allowed;
+  }
+  /*
+   * Icon motion. It confirms a state or hints at a direction, never decorates.
+   * Buttons and links move the icon inside them: pages add nothing. With
+   * reduced motion, --duration-fast is 0, so states still change, instantly.
+   */
+  [data-slot="icon"] {
+    transition-property: translate, rotate;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* Arrows nudge the way they point while their link or button is hovered. */
+  :is(a[href], button:not(:disabled), [role="button"]):hover
+    > [data-icon="arrow-right"],
+  :is(a[href], button:not(:disabled), [role="button"]):hover
+    > [data-icon="chevron-right"] {
+    translate: 2px 0;
+  }
+  :is(a[href], button:not(:disabled), [role="button"]):hover
+    > :is([data-icon="arrow-left"], [data-icon="chevron-left"]) {
+    translate: -2px 0;
+  }
+  :is(a[href], button:not(:disabled), [role="button"]):hover
+    > [data-icon="arrow-up"] {
+    translate: 0 -2px;
+  }
+  :is(a[href], button:not(:disabled), [role="button"]):hover
+    > :is([data-icon="arrow-down"], [data-icon="spring-down"]) {
+    translate: 0 2px;
+  }
+  :is(a[href], button:not(:disabled), [role="button"]):hover
+    > [data-icon="external-link"] {
+    translate: 1.5px -1.5px;
+  }
+
+  /* Refresh turns half a turn on hover, the way it will act. */
+  :is(button:not(:disabled), [role="button"]):hover > [data-icon="refresh"] {
+    rotate: -180deg;
+  }
+
+  /* Chevrons show state, not hover: down turns up while its panel is open. */
+  :is([aria-expanded="true"], [data-panel-open]) > [data-icon="chevron-down"] {
+    rotate: 180deg;
+  }
+
+  /* The loader always turns: it is the state. Slower with reduced motion. */
+  [data-icon="loader"] {
+    animation: rike-spin 0.9s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-icon="loader"] {
+      animation-duration: 2.4s;
+    }
+  }
+
+  /* The checkbox tick draws in when checked. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="checkbox-indicator"] path {
+      stroke-dasharray: 24;
+      animation: rike-draw 120ms ease-out;
+    }
+  }
+}
+
+@keyframes rike-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes rike-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+
+/*
+ * Morphs between steps of a drawing told in steps (CommentStory): paths
+ * change shape, parts grow from or shrink into their point. Instant with
+ * reduced motion, where the story doesn't advance anyway.
+ */
+[data-slot="illustration"] [data-morph] {
+  transform-box: fill-box;
+}
+[data-slot="illustration"] [data-morph="pin"] {
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="illustration"] [data-morph] {
+    transition:
+      d 600ms cubic-bezier(0.2, 0, 0, 1),
+      scale 450ms cubic-bezier(0.2, 0, 0, 1),
+      translate 450ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+[data-slot="illustration"] [data-morph="popover"] {
+  transform-origin: left bottom;
+}
+[data-slot="illustration"] [data-morph="screen"] {
+  transform-origin: center;
+}

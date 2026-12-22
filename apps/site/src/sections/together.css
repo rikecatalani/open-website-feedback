@@ -1,0 +1,63 @@
+/*
+ * The hero scene (together.tsx). Each step only changes positions, turns and
+ * scales; these transitions carry it from one to the next. Nothing fades.
+ */
+.together {
+  --glide: cubic-bezier(0.2, 0, 0, 1);
+  --pop: cubic-bezier(0.3, 1.5, 0.5, 1);
+  /* The shop's doughnut (apps/showcase/src/data.ts): classic dough, strawberry glaze, its sprinkles. */
+  --dough: #e0a96d;
+  --glaze: #f49ac2;
+  --sprinkle-1: #ffffff;
+  --sprinkle-2: #ffd166;
+  --sprinkle-3: #3cc0f0;
+  --sprinkle-4: #b36bff;
+  --sprinkle-5: #70e08c;
+}
+.together [data-part] {
+  transition: scale 450ms var(--glide);
+}
+.together [data-carried="true"] {
+  transition: none;
+}
+.together [data-part="doughnut"] {
+  transition:
+    rotate 900ms var(--glide),
+    scale 700ms var(--pop);
+}
+/* Everyone agrees: a slower, happier turn. */
+.together[data-step="done"] [data-part="doughnut"] {
+  transition-duration: 2200ms, 700ms;
+}
+.together [data-part="glaze"] {
+  transition: scale 800ms var(--glide);
+}
+.together [data-shown="true"] {
+  transition-timing-function: var(--pop);
+}
+.together [data-part="paper"] {
+  transition: height 200ms var(--glide);
+}
+/* One after another, round the doughnut. */
+.together [data-part="sprinkle"] {
+  transition:
+    scale 450ms var(--glide) calc(var(--i) * 45ms),
+    rotate 700ms var(--glide) calc(var(--i) * 45ms);
+}
+.together [data-part="sprinkle"][data-shown="true"] {
+  transition-timing-function: var(--pop), var(--glide);
+}
+/* The check after an answer draws itself, once the words are there. */
+.together [data-part="check"] {
+  stroke-dasharray: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .together [data-part="check"] {
+    animation: together-check 260ms 280ms cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
+}
+@keyframes together-check {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

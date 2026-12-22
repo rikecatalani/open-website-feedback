@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Host test: responsive layout</title>
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 24px; }
+      .tile { border: 1px solid #bbb; border-radius: 8px; padding: 16px; min-height: 120px; }
+      .wide { grid-column: span 2; }
+      @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } .wide { grid-column: auto; } }
+    </style>
+  </head>
+  <body>
+    <h1 style="padding: 0 24px">Responsive layout</h1>
+    <div class="grid">
+      <div class="tile wide" id="tile-1"><h2>Tile 1 (wide)</h2><p>Two columns on desktop, one on phones.</p></div>
+      <div class="tile" id="tile-2"><h2>Tile 2</h2></div>
+      <div class="tile" id="tile-3"><h2>Tile 3</h2></div>
+      <div class="tile" id="tile-4"><h2>Tile 4</h2></div>
+      <div class="tile" id="tile-5"><h2>Tile 5</h2></div>
+    </div>
+    <script type="module" src="/src/embed-entry.ts" data-project-key="pk_demo" data-api="http://localhost:8787/api/v1"></script>
+  </body>
+</html>

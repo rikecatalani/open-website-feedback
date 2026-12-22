@@ -1,0 +1,21 @@
+{
+  "$comment": "Example for the RC_PROJECTS environment variable. Fake values: replace them with your own sites. Paste the JSON (one line is fine) into RC_PROJECTS in your Vercel project, then redeploy. Projects are added to the store once; later changes to a project already there are made in the store, not here.",
+  "projects": [
+    {
+      "id": "my-prototype",
+      "publicKey": "pk_my_prototype",
+      "name": "My prototype",
+      "allowedOrigins": ["https://my-prototype.example.com", "http://localhost:3000"],
+      "requiresPasscode": false
+    },
+    {
+      "id": "client-review",
+      "publicKey": "pk_client_review",
+      "name": "Client review, behind a passcode",
+      "allowedOrigins": ["https://review.example.com"],
+      "requiresPasscode": true,
+      "passcodeHash": "scrypt$REPLACE_WITH_OUTPUT_OF_pnpm_hash-passcode",
+      "settings": { "limits": { "writesPerGuestPerMinute": 20 } }
+    }
+  ]
+}

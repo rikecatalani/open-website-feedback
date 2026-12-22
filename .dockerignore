@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/dist-*
+**/.data
+**/.env*
+**/public/v1
+.git
+.vercel
+docs/media
+test-results
+playwright-report
+projects.json
+data

@@ -1,0 +1,55 @@
+@import "./rike/styles/globals.css";
+
+/* Outfit, from the comment tool's own copy, so the page asks no font service. */
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../../../packages/react/src/fonts/outfit-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  --font-brand: "Outfit";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+ * Half the design system's space between sections. Each section has it above
+ * and below, so two of them make one whole. Phones keep at least 96px.
+ */
+@theme inline {
+  --spacing-section-half: max(3rem, calc(var(--layout-section) / 2));
+}
+
+/* The headline's pin: it lands once, swinging on its point as the tool's pins do. */
+.headline-pin {
+  transform-origin: 50% 92%;
+}
+.headline-pin::before {
+  content: "RC";
+  position: absolute;
+  inset: 0 0 auto;
+  font-size: 0.25em;
+  line-height: 2.32em;
+  text-align: center;
+  letter-spacing: 0;
+  color: var(--background);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .headline-pin {
+    animation: headline-pin 1100ms 300ms ease-out both;
+  }
+}
+@keyframes headline-pin {
+  0% { rotate: 14deg; }
+  35% { rotate: -9deg; }
+  60% { rotate: 5deg; }
+  82% { rotate: -2deg; }
+  100% { rotate: 0deg; }
+}

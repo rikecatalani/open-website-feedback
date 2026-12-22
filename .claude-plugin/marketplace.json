@@ -1,0 +1,12 @@
+{
+  "name": "open-website-feedback",
+  "description": "Open Website Feedback for Claude: website comments on prototypes, for designers and their reviewers.",
+  "owner": { "name": "Rike Catalani" },
+  "plugins": [
+    {
+      "name": "open-website-feedback",
+      "source": "./claude-plugin",
+      "description": "Add pinned website comments to a prototype, and bring the feedback back into Claude."
+    }
+  ]
+}

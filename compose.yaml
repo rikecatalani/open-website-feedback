@@ -1,0 +1,19 @@
+# docker compose up -d --build
+# First: copy apps/api/deploy/projects.example.json to projects.json and put your own sites in it.
+services:
+  comments:
+    build: .
+    restart: unless-stopped
+    environment:
+      # The address people use. It needs https if your sites have it.
+      RC_PUBLIC_URL: https://comments.example.com
+      # One proxy (such as Caddy or nginx) in front, for https.
+      RC_PROXIES: "1"
+    ports:
+      # Only this machine: the proxy passes visitors on.
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - comments:/data
+      - ./projects.json:/app/projects.json:ro
+volumes:
+  comments:

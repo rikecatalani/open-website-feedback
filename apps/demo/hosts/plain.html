@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Host test: plain HTML</title>
+    <style>
+      body { font-family: Georgia, serif; max-width: 720px; margin: 40px auto; padding: 0 16px; }
+      .card { border: 1px solid #ccc; padding: 16px; margin: 16px 0; }
+    </style>
+  </head>
+  <body>
+    <h1>Plain HTML page</h1>
+    <p>A static page with no framework. The comments tool arrives by one script tag.</p>
+    <section class="card" id="card-a">
+      <h2>Card A</h2>
+      <p>Pins placed here should stay on this card.</p>
+    </section>
+    <section class="card" id="card-b">
+      <h2>Card B</h2>
+      <p>This card can be removed to test the fallback position.</p>
+      <button type="button" id="remove-b">Remove card B</button>
+    </section>
+    <script>
+      document.getElementById("remove-b").addEventListener("click", function () {
+        document.getElementById("card-b").remove()
+      })
+    </script>
+    <!-- The script tag (on a deployment: https://<your-deployment>/v1/open-website-feedback.js). -->
+    <script type="module" src="/src/embed-entry.ts" data-project-key="pk_demo" data-api="http://localhost:8787/api/v1"></script>
+  </body>
+</html>

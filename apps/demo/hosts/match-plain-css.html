@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Host test: matching plain CSS</title>
+    <style>
+      /* No design system: a few hand-written rules, and a main button too pale to read on. */
+      body { margin: 0; padding: 48px; background: #14213d; color: #e5e5e5; font-family: "Courier New", monospace; }
+      a { color: #fca311; }
+      .cta { display: inline-block; background: #fca311; color: #fff; padding: 12px 20px; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <h1>Night market</h1>
+    <p id="intro">Food stalls by the river, every Friday from six. This page has no design system at all, only a few rules.</p>
+    <p><a class="cta" href="#stalls">See the stalls</a> or <a href="#map">open the map</a></p>
+    <script type="module" src="/src/embed-entry.ts" data-project-key="pk_demo" data-api="http://localhost:8787/api/v1" data-theme="auto"></script>
+  </body>
+</html>
