@@ -36,7 +36,9 @@ for (const [name, width, height] of [
     await page.emulateMedia({ reducedMotion: "reduce" })
     await page.setViewportSize({ width, height })
     await page.goto(SITE)
-    await expect(page.getByRole("toolbar", { name: "Review comments" })).toBeVisible()
+    // Not expect().toBeVisible(): when that polls before the tool is there, Playwright's Firefox 159 crashes in axe,
+    // whatever is on the page.
+    await page.getByRole("toolbar", { name: "Review comments" }).waitFor()
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze()
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((node) => node.target.join(" ")).join(", ")}`)).toEqual([])
@@ -101,7 +103,11 @@ test("the hero scene plays once, replays, and rests with reduced motion", async 
   // Watched all the time: some steps last less than a second.
   const reaches = (name: string) => page.waitForSelector(`.together[data-step="${name}"]`, { timeout: 16_000 })
   const again = page.getByRole("button", { name: "Replay the animation" })
-  await reaches("3d")
+  // Some test machines have no 3D graphics: there the scene goes on without it, as it should.
+  const has3d = await page.evaluate(() => document.createElement("canvas").getContext("webgl2") !== null)
+  test.info().annotations.push({ type: "3D graphics", description: has3d ? "yes" : "no" })
+  if (has3d) await reaches("3d")
+  else await reaches("agreed")
   await expect(again).toHaveCount(0)
   await reaches("love")
   // It stays there until someone replays it.
