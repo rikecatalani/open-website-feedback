@@ -250,7 +250,8 @@ html[data-rc-carrying] * {
   padding: 0;
   border: 2px solid var(--rc-pin-border);
   border-radius: var(--rc-pin-radius);
-  background: var(--rc-pin-bg, var(--rc-pin-color, var(--rc-pin-1)));
+  /* The colour stays inside the white edge, or a hairline of it shows when the pin grows or swings. */
+  background: var(--rc-pin-bg, var(--rc-pin-color, var(--rc-pin-1))) padding-box;
   color: var(--rc-pin-fg);
   font-weight: 700;
   /* Two initials ("WM") fit inside the border with room to spare. */
@@ -307,7 +308,7 @@ html[data-rc-carrying] * {
   place-items: center;
   border: 2px solid var(--rc-pin-border);
   border-radius: var(--rc-pin-radius);
-  background: var(--rc-fg);
+  background: var(--rc-fg) padding-box;
   color: var(--rc-bg);
   font-size: 10px;
   font-weight: 700;
@@ -323,13 +324,13 @@ html[data-rc-carrying] * {
   height: 10px;
   border: 2px solid var(--rc-pin-border);
   border-radius: var(--rc-pin-radius);
-  background: var(--rc-pin-bg, var(--rc-pin-color, var(--rc-pin-1)));
+  background: var(--rc-pin-bg, var(--rc-pin-color, var(--rc-pin-1))) padding-box;
   pointer-events: none;
 }
 
 .rc-pin[data-resolved]::after,
 .rc-pin[data-resolved] + .rc-pin-point {
-  background: var(--rc-fg-muted);
+  background: var(--rc-fg-muted) padding-box;
 }
 
 /* The Move handle really drags the pin, so it shows the grab cursor. */
@@ -349,12 +350,14 @@ html[data-rc-carrying] * {
 }
 
 .rc-pin[data-resolved] {
-  background: var(--rc-fg-muted);
+  background: var(--rc-fg-muted) padding-box;
 }
 
 .rc-pin-frame[data-detached] .rc-pin {
   border-style: dashed;
   border-color: var(--rc-fg);
+  /* Colour between the dashes too. */
+  background-clip: border-box;
 }
 
 .rc-pin-draft {
@@ -858,11 +861,6 @@ html[data-rc-carrying] * {
 .rc-pin-leaving,
 .rc-pin-leaving * {
   pointer-events: none;
-}
-
-/* Its colour stays inside the white edge, or a hairline shows as it stretches. */
-.rc-pin-leaving .rc-pin {
-  background-clip: padding-box;
 }
 
 .rc-pin-initials,
