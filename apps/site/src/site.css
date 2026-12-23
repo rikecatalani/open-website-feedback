@@ -29,14 +29,14 @@
 
 /* The headline's pin: it lands once, swinging on its point as the tool's pins do. */
 .headline-pin {
-  transform-origin: 50% 92%;
+  transform-origin: 50% 91.5%;
 }
 .headline-pin::before {
   content: "RC";
   position: absolute;
   inset: 0 0 auto;
-  font-size: 0.25em;
-  line-height: 2.32em;
+  font-size: 0.21em;
+  line-height: 2.286em;
   text-align: center;
   letter-spacing: 0;
   color: var(--background);

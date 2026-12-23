@@ -63,26 +63,8 @@ const NAV = [
   { path: "/build", label: "Build your own" },
 ] as const
 
-/** The share picture's donut: Rike's brand colours, cel-shaded and outlined like Rike's illustrations. */
-const SHARE_LOOK: DonutLook = { dough: "#cf4800", glaze: "#da0097", toppings: ["sprinkles"], shade: "toon" }
-
-/** A bare page for the share picture (/share): the donut alone on white, with the team's pins on it. */
-function Share() {
-  return (
-    <>
-      <main className="hv-share">
-        <div className="hv-share-donut" data-comment-target="share-donut">
-          <Donut look={SHARE_LOOK} size={320} angle={0.4} />
-        </div>
-      </main>
-      <ReviewComments adapter={showcase.adapter} transport={showcase.transport} />
-    </>
-  )
-}
-
 export function App() {
   const { path, go } = usePath()
-  if (path === "/share") return <Share />
   const [build, setBuild] = useState<Build>(START)
   const bagCount = build.quantity + 1
   return (

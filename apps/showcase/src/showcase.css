@@ -602,20 +602,3 @@ a {
     transition: none;
   }
 }
-
-/* /share: the donut alone on white, for the share picture. */
-.hv-share {
-  display: grid;
-  place-items: center;
-  min-height: 100vh;
-  background: #fff;
-}
-.hv-share-donut {
-  width: 320px;
-  margin-right: 360px; /* room for the open comment on the right */
-}
-.hv-share-donut img {
-  display: block;
-  width: 100%;
-  height: auto;
-}

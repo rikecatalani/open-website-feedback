@@ -11,7 +11,7 @@ test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false })
   test("the whole page is there to read", async ({ page }) => {
     await page.goto(SITE)
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Comment here.")
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Comment here")
     for (const name of ["How it works", "It looks like your site", "Ask your AI to add it", "FAQ"])
       await expect(page.getByRole("heading", { level: 2, name })).toBeVisible()
     await expect(page.getByText("npx skills add")).toBeVisible()
@@ -54,7 +54,7 @@ for (const [name, width, height] of [
 
 test("a visitor's comment stays after a reload, and a clip can be paused", async ({ page }) => {
   await page.goto(SITE)
-  await placeComment(page, page.getByText("Let your clients pin comments."), "Trying it out", { name: "Sam Rivera" })
+  await placeComment(page, page.getByText("Let your clients pin comments"), "Trying it out", { name: "Sam Rivera" })
   await page.reload()
   await expect(page.getByRole("button", { name: /^Comment by Sam Rivera/ })).toBeVisible()
 

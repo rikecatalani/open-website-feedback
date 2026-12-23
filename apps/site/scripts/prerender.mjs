@@ -50,7 +50,7 @@ const head = [
         `<meta property="og:image" content="${site}/social.png" />`,
         `<meta property="og:image:width" content="2560" />`,
         `<meta property="og:image:height" content="1280" />`,
-        `<meta property="og:image:alt" content="Open Website Feedback tool: a doughnut with three people's comment pins and an open conversation." />`,
+        `<meta property="og:image:alt" content="Open Website Feedback. Comment here: a doughnut with three people's comment pins, each with a short conversation." />`,
       ]
     : []),
   ...data.map((d) => `<script type="application/ld+json">${JSON.stringify(d).replaceAll("<", "\\u003c")}</script>`),

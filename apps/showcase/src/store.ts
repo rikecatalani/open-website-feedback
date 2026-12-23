@@ -78,18 +78,6 @@ export function examples(): Thread[] {
       ["tom", "When two toppings are picked the others go grey with no reason given. Add “Up to 2: remove one to swap”?", 60],
       ["ana", "Done: the hint now changes when you reach two.", 30],
     ], { by: "ana", minutes: 25 }),
-    // /share: the share picture's donut, with three people on it.
-    thread("/share", at("share-donut", 0.84, 0.42, "Donut", 560, 300), [
-      ["ana", "Love the chunky sprinkles. Can we try a few more on the inside edge?", 40],
-      ["tom", "On it. I'll send two versions this afternoon.", 25],
-      ["mei", "Could the glaze drip a little lower on this side?", 12],
-    ]),
-    thread("/share", at("share-donut", 0.24, 0.3, "Donut", 760, 310), [
-      ["tom", "Is the dough colour final? It reads more orange than our menu.", 30],
-    ]),
-    thread("/share", at("share-donut", 0.42, 0.8, "Donut", 680, 470), [
-      ["mei", "This angle is perfect for the menu card.", 8],
-    ]),
     thread("/bag", at("pay", 0.85, 0.5, "Pay", 1000, 560), [
       ["mei", "Love that the button says the amount. 👍", 12],
     ]),
