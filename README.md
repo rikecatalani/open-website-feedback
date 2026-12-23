@@ -1,5 +1,7 @@
 # Open Website Feedback
 
+**[See it and try it](https://rikecatalani.github.io/open-website-feedback/)**: the page has the tool running on it.
+
 Free, open-source website feedback tool. Pin comments on prototypes, staging and live sites, with no login for reviewers. Self-hosted on Vercel or your own server. A self-hosted alternative to Marker.io, BugHerd and Liveblocks Comments.
 
 Click a spot on the page and write a comment; the pin stays attached to that part of the page. Others reply and resolve. Nobody needs an account.
@@ -277,7 +279,7 @@ Without the API, `pnpm dev` runs the demo on an in-memory store kept in your bro
 pnpm --filter open-website-feedback-site dev
 ```
 
-Open http://localhost:5180. It needs Node 22 or newer. To deploy it, make a second Vercel project from this repo with **Root Directory** set to `apps/site`. Vercel's production address is used for the canonical link and the share picture; set `SITE_URL` to use another. After changing how the tool looks, remake the pictures with `pnpm --filter open-website-feedback build` and then `pnpm --filter open-website-feedback-site media`. The styles and components in `apps/site/src/rike` are copies ([SOURCE.md](apps/site/src/rike/SOURCE.md)).
+Open http://localhost:5180. It needs Node 22 or newer. It's on GitHub Pages at https://rikecatalani.github.io/open-website-feedback/, published from `main` once all checks pass (`.github/workflows`). `SITE_URL` is the address the build uses for its files, the canonical link and the share picture. On Vercel, make a second project with **Root Directory** set to `apps/site`; it uses Vercel's production address without `SITE_URL`. After changing how the tool looks, remake the pictures with `pnpm --filter open-website-feedback build` and then `pnpm --filter open-website-feedback-site media`. The styles and components in `apps/site/src/rike` are copies ([SOURCE.md](apps/site/src/rike/SOURCE.md)).
 
 ### Checks
 

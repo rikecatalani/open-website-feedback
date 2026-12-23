@@ -10,7 +10,7 @@ const { html, QUESTIONS } = await import(pathToFileURL(at("../dist-ssr/prerender
 
 const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL
 const site = (process.env.SITE_URL || (vercel ? `https://${vercel}` : "")).replace(/\/+$/, "")
-if (site && !/^https?:\/\/[^/\s"<>]+$/.test(site)) throw new Error(`SITE_URL should look like https://example.com, not ${site}`)
+if (site && !/^https?:\/\/[^\s"<>?#]+$/.test(site)) throw new Error(`SITE_URL should look like https://example.com or https://example.com/folder, not ${site}`)
 
 const page = readFileSync(at("../dist/index.html"), "utf8")
 const title = /<title>(.*?)<\/title>/.exec(page)?.[1]
@@ -80,7 +80,9 @@ Reviewers click a spot on the page and type a comment. The pin stays with that p
 ${QUESTIONS.map(({ q, a }) => `- ${q} ${a}`).join("\n")}
 `
 )
-writeFileSync(at("../dist/robots.txt"), `User-agent: *\nAllow: /\n${site ? `\nSitemap: ${site}/sitemap.xml\n` : ""}`)
+// Crawlers only read robots.txt at the top of an address, so a site in a folder has none.
+if (!site || new URL(site).pathname === "/")
+  writeFileSync(at("../dist/robots.txt"), `User-agent: *\nAllow: /\n${site ? `\nSitemap: ${site}/sitemap.xml\n` : ""}`)
 if (site)
   writeFileSync(
     at("../dist/sitemap.xml"),

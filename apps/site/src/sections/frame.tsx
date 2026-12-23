@@ -62,7 +62,7 @@ export function Header() {
       <Wrap className="pt-6">
         <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
           <a
-            href="/"
+            href={import.meta.env.BASE_URL}
             className="inline-flex h-8 items-center bg-foreground px-2.5 text-sm font-extrabold text-background decoration-2 underline-offset-4 focus-ring hover:underline"
           >
             Open Website Feedback
