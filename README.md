@@ -238,6 +238,7 @@ In React, use `.rc-root` instead of `[data-rc-host]`. Every variable is in [docs
 - **Exporting:** the comments list has "Copy as Markdown", ready to paste into a ticket or issue.
 - **AI agents sign as the person they work for.** An agent that replies to, resolves or moves comments (through the API or the overlay) uses that person's name, never its own: "Ana", not "Claude (for Ana)". Someone has to stand behind each answer. The tool enforces this: names of AI assistants, bots and agents are refused with `400 ai_name`, and the message says to sign as the person instead. A person called Claude adds their surname.
 - **Don't paste customer data, health data or secrets into comments,** or screenshots of them. Anyone who can open the page can read comments and see their pictures.
+- **Found a security problem?** Report it privately: see [SECURITY.md](SECURITY.md).
 
 ## Develop
 
