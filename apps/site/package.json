@@ -2,7 +2,7 @@
   "name": "open-website-feedback-site",
   "version": "0.0.0",
   "private": true,
-  "description": "The website for Open Website Feedback: one prerendered page, with the tool running on it.",
+  "description": "The website for Open Website Feedback: a prerendered page with the tool running on it, and guides.",
   "type": "module",
   "scripts": {
     "dev": "vite",

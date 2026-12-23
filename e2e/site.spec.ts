@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 import { placeComment } from "./helpers.js"
+import { GUIDES } from "../apps/site/src/guide-list.js"
 
 /* The website (apps/site), as built: prerendered, with the tool running on it. */
 
@@ -16,6 +17,13 @@ test.describe("without JavaScript", () => {
       await expect(page.getByRole("heading", { level: 2, name })).toBeVisible()
     await expect(page.getByText("npx skills add")).toBeVisible()
   })
+  for (const guide of GUIDES)
+    test(`the ${guide.slug} guide is there to read, at its own address`, async ({ page }) => {
+      await page.goto(`${SITE}guides/${guide.slug}/`)
+      await expect(page).toHaveTitle(guide.title)
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(guide.heading)
+      await expect(page.getByRole("link", { name: guide.link, exact: true })).toHaveAttribute("aria-current", "page")
+    })
 })
 
 for (const [name, width, height] of [
@@ -135,3 +143,17 @@ test("without WebGL, the hero scene ends with the stars", async ({ page }) => {
   await expect(page.locator(".together").getByText("Make it 3D!")).toHaveCount(0)
   expect(problems).toEqual([])
 })
+
+for (const width of [1440, 375])
+  test(`the guides work at ${width} px: no errors, no accessibility problems, nothing too wide`, async ({ page }) => {
+    const errors: string[] = []
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()))
+    page.on("pageerror", (e) => errors.push(e.message))
+    await page.setViewportSize({ width, height: 900 })
+    for (const { slug } of GUIDES) {
+      await page.goto(`${SITE}guides/${slug}/`, { waitUntil: "networkidle" })
+      expect((await new AxeBuilder({ page }).analyze()).violations, slug).toEqual([])
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), slug).toBe(true)
+    }
+    expect(errors).toEqual([])
+  })

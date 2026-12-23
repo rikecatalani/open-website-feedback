@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { cn } from "cn"
+import { GUIDES, guideHref } from "@/guide-list"
 import { REPO } from "@/links"
 import { Divider } from "@/rike/components/divider"
 import { TextLink } from "@/rike/components/text-link"
@@ -56,7 +57,19 @@ const NAV = [
   ["#add", "Add it"],
 ] as const
 
-export function Header() {
+export function SkipLink() {
+  return (
+    <a
+      href="#main"
+      className="sr-only focus-ring focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-10 focus:bg-background focus:p-4"
+    >
+      Skip to content
+    </a>
+  )
+}
+
+/** On the main page (`home`) the links move down it; from a guide they lead back to it. */
+export function Header({ home = true }: { home?: boolean }) {
   return (
     <header>
       <Wrap className="pt-6">
@@ -71,7 +84,7 @@ export function Header() {
             <ul className="flex flex-wrap gap-x-6 gap-y-1">
               {NAV.map(([href, label]) => (
                 <li key={href}>
-                  <TextLink href={href} className="inline-flex min-h-11 items-center text-sm">
+                  <TextLink href={home ? href : `${import.meta.env.BASE_URL}${href}`} className="inline-flex min-h-11 items-center text-sm">
                     {label}
                   </TextLink>
                 </li>
@@ -90,12 +103,29 @@ export function Header() {
   )
 }
 
-export function Footer() {
+/** `current`: the address of the guide being read, if any. */
+export function Footer({ current }: { current?: string }) {
   return (
     <footer>
       {/* Room at the end for the comment buttons, which sit over the bottom of the screen. */}
       <Wrap className="pb-24">
         <Divider />
+        <nav aria-labelledby="guides-title" className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm">
+          <h2 id="guides-title" className="font-extrabold">Guides</h2>
+          <ul className="flex flex-wrap gap-x-6 gap-y-1">
+            {GUIDES.map(({ slug, link }) => (
+              <li key={slug}>
+                <TextLink
+                  href={guideHref(slug)}
+                  aria-current={guideHref(slug) === current ? "page" : undefined}
+                  className="inline-flex min-h-11 items-center"
+                >
+                  {link}
+                </TextLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-10 gap-y-3 text-sm">
           <p>Made by Rike Catalani. MIT licence.</p>
           <ExternalLink href={REPO} className="min-h-11">

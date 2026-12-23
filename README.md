@@ -2,6 +2,8 @@
 
 **[See it and try it](https://rikecatalani.github.io/open-website-feedback/)**: the page has the tool running on it.
 
+Guides: [prototypes made with Claude](https://rikecatalani.github.io/open-website-feedback/guides/claude-prototype/) · [Next.js](https://rikecatalani.github.io/open-website-feedback/guides/nextjs/) · [Webflow](https://rikecatalani.github.io/open-website-feedback/guides/webflow/) · [Framer](https://rikecatalani.github.io/open-website-feedback/guides/framer/) · [self-hosting](https://rikecatalani.github.io/open-website-feedback/guides/self-hosted/) · [compared with other tools](https://rikecatalani.github.io/open-website-feedback/guides/compare/)
+
 Free, open-source website feedback tool. Pin comments on prototypes, staging and live sites, with no login for reviewers. Self-hosted on Vercel or your own server. A self-hosted alternative to Marker.io, BugHerd and Liveblocks Comments.
 
 Click a spot on the page and write a comment; the pin stays attached to that part of the page. Others reply and resolve. Nobody needs an account.
@@ -215,6 +217,17 @@ export function App() {
 }
 ```
 
+In Next.js, put that component in its own `"use client"` file (`comments.tsx`, say, as the default export) and load it from another client component, because it only runs in the browser:
+
+```tsx
+"use client"
+import dynamic from "next/dynamic"
+
+export const Comments = dynamic(() => import("./comments"), { ssr: false })
+```
+
+Then put `<Comments />` in your root layout. Or use the script tag with `next/script`: see the [Next.js guide](https://rikecatalani.github.io/open-website-feedback/guides/nextjs/).
+
 ### Make it look like your site
 
 **No design system?** Use `data-theme="auto"` (in React, `theme="auto"`). The tool reads your page's background, text, font, main button and corners, and follows light and dark. It corrects colours that would be hard to read.
@@ -266,7 +279,7 @@ Without the API, `pnpm dev` runs the demo on an in-memory store kept in your bro
 | `packages/react` | `open-website-feedback` | The overlay: toolbar, pins, threads, composer, comments list. |
 | `apps/api` | `open-website-feedback-api` | The service: handler, Blob and local-file stores, passcodes, rate limits, local server. |
 | `apps/demo` | `open-website-feedback-demo` | A demo site, host test pages, and the script-tag build (Vite). |
-| `apps/site` | `open-website-feedback-site` | The website: one prerendered page, with the tool running on it. |
+| `apps/site` | `open-website-feedback-site` | The website: a prerendered page with the tool running on it, and guides. |
 | `apps/showcase` | `open-website-feedback-showcase` | The made-up doughnut shop in the clips and pictures. |
 | `claude-plugin/` | | The skill for AI agents and its helper script. |
 | `e2e/` | | Playwright tests against the demo and the local API. |
@@ -301,7 +314,7 @@ pnpm load
 
 50 parallel comments and 50 parallel replies on one page against a fresh local API; checks that the ETag retry loses nothing (`pnpm load 200` for more).
 
-Not set up yet: a linter and formatter, CI, and browsers other than Chromium.
+GitHub runs all of this on every push, in Chromium, Firefox and WebKit (`.github/workflows/checks.yml`). Not set up yet: a linter and formatter.
 
 ## Licence
 

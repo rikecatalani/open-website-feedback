@@ -1,6 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react"
 import { Add } from "./sections/add"
-import { Header, Footer } from "./sections/frame"
+import { Footer, Header, SkipLink } from "./sections/frame"
 import { Hero } from "./sections/hero"
 import { HowItWorks } from "./sections/how-it-works"
 import { Match } from "./sections/match"
@@ -27,12 +27,7 @@ export function App() {
   }, [])
   return (
     <>
-      <a
-        href="#main"
-        className="sr-only focus-ring focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-10 focus:bg-background focus:p-4"
-      >
-        Skip to content
-      </a>
+      <SkipLink />
       <Header />
       <main id="main">
         <Hero />
