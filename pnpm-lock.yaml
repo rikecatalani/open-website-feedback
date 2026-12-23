@@ -45,6 +45,9 @@ importers:
       esbuild:
         specifier: ^0.25.12
         version: 0.25.12
+      undici-types:
+        specifier: ~6.21.0
+        version: 6.21.0
 
   apps/demo:
     dependencies:
