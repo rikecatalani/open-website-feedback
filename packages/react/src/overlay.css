@@ -1,7 +1,7 @@
 /*
  * open-website-feedback overlay styles. Every colour, size and font is a
- * --rc-* variable. The default look is Rike Design System
- * (github.com/rikecatalani/rike-design): Outfit, black and white, square
+ * --rc-* variable. The default look follows Rike Design
+ * System: Outfit, black and white, square
  * corners, a solid offset edge, magenta for pins and focus. Change it by
  * overriding --rc-* variables on :root or .rc-root, or switch to the quiet
  * `neutral` theme with data-rc-theme="neutral" (the `theme` prop, or

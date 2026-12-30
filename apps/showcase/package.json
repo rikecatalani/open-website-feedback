@@ -2,6 +2,7 @@
   "name": "open-website-feedback-showcase",
   "version": "0.0.0",
   "private": true,
+  "license": "SEE LICENSE IN ../site/LICENSE.md",
   "type": "module",
   "scripts": {
     "dev": "vite",

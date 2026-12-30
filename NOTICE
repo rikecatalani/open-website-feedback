@@ -1,6 +1,11 @@
 Open Website Feedback (open-website-feedback)
 Copyright (c) 2026 Rike Catalani. Licensed under the MIT License (see LICENSE).
 
+Not covered by the MIT License, all rights reserved: in the source repository,
+the website (apps/site), the illustrations and design of the example shop
+(apps/showcase), the pictures and videos (docs/media), and Rike Catalani's name
+and brand. See apps/site/LICENSE.md there. The comment tool's default look is MIT.
+
 This project includes code adapted from Liveblocks:
 
   Liveblocks, examples/nextjs-comments-overlay

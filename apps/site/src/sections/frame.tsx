@@ -127,7 +127,7 @@ export function Footer({ current }: { current?: string }) {
           </ul>
         </nav>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-10 gap-y-3 text-sm">
-          <p>Made by Rike Catalani. MIT licence.</p>
+          <p>Made by Rike Catalani. The comment tool is free under the MIT licence.</p>
           <ExternalLink href={REPO} className="min-h-11">
             GitHub
           </ExternalLink>

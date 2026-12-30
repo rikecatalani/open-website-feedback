@@ -1,8 +1,10 @@
 # Where these files come from
 
-Copied from Rike Design System (`rikecatalani/rike-design`, a private repository) at commit `84a7305da321665ab061ebd79f3e6b55a99a9c70` on 2026-12-22. The system is copied as source, the way shadcn/ui works: this project owns its copy.
+Copied from Rike Design System (a private repository) at commit `84a7305da321665ab061ebd79f3e6b55a99a9c70` on 2026-12-22. The system is copied as source, the way shadcn/ui works: this project owns its copy.
 
-Only what this site uses was copied. The other themes, the other drawings, the TV layer and the sounds were left out on purpose, because this repository is meant to be public. Don't add them.
+Only what this site uses was copied. The other themes, the other drawings, the TV layer and the sounds were left out on purpose, because this repository is public. Don't add them.
+
+These files are not under the MIT licence: see [LICENSE.md](../../LICENSE.md).
 
 | Here | From | Changed |
 | --- | --- | --- |

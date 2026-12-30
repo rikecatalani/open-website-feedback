@@ -318,4 +318,8 @@ GitHub runs all of this on every push, in Chromium, Firefox and WebKit (`.github
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Pin anchoring is adapted from Liveblocks' Apache-2.0 comments overlay example; see [NOTICE](NOTICE) and [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt).
+The comment tool is MIT, see [LICENSE](LICENSE). That covers the packages, the service, the demo and the skill, with the tool's default look.
+
+The website's design, the illustrations, the pictures in `docs/media` and Rike Catalani's brand are not MIT: all rights reserved, see [apps/site/LICENSE.md](apps/site/LICENSE.md).
+
+Pin anchoring is adapted from Liveblocks' Apache-2.0 comments overlay example; see [NOTICE](NOTICE) and [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt).
