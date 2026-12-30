@@ -63,7 +63,12 @@ function write(file, head, content) {
   writeFileSync(at(`../dist/${file}`), built)
   return built
 }
-write("index.html", [...share(title, description, `${site}/`, "website"), ...data.map(jsonLd)], html())
+// What people see when the link is shared: shorter than the search text, in the page's own words.
+const shared = {
+  title: "Open Website Feedback: pin comments on any website",
+  description: "Let your clients pin comments on a prototype or live website. Free, open-source and easy to include in any project. No login required.",
+}
+write("index.html", [...share(shared.title, shared.description, `${site}/`, "website"), ...data.map(jsonLd)], html())
 
 for (const guide of GUIDES) {
   const address = `${site}/${guidePath(guide.slug)}`
